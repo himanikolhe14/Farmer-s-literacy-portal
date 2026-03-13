@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)http://127.0.0.1:5500/index.html#schemes -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmers' Financial Literacy Portal</title>
+  
+  <link href="./Farmers&#39; Financial Literacy Portal_files/css2" rel="stylesheet">
+  
+  <style>
+    /* ------------------------------------------------------------------- */
+    /* UNIFIED CSS STYLES */
+    /* ------------------------------------------------------------------- */
+
+    :root {
+      --primary-green: #6AA84F; /* The vibrant green from the header/cards */
+      --secondary-green: #8BC34A; /* Lighter green for accents */
+      --light-gray: #f2f2f2; /* Light background color */
+      --dark-text: #333;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --accent-color: #E57373; /* NEW ACCENT: Terracotta/Burnt Orange */
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light-gray);
+      color: var(--dark-text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- Header & Navigation --- */
+    header {
+      background-color: var(--primary-green);
+      color: white; 
+      text-align: center;
+      padding: 10px 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: relative; 
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 2em;
+      margin: 0 0 5px 0;
+    }
+    
+    header p {
+        margin: 0 0 10px 0;
+    }
+
+    /* Header Actions Container */
+    .header-actions {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        display: flex;
+        gap: 10px;
+    }
+    
+    /* Utility class for hiding elements */
+    .hidden {
+        display: none !important;
+    }
+
+    /* General Button Style */
+    .btn {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, opacity 0.2s;
+        font-size: 0.9em;
+    }
+    .btn.primary {
+        background-color: var(--accent-color); /* Updated Color */
+        color: white; /* Changed text color for better contrast on the new accent */
+    }
+    .btn.secondary {
+        background-color: white;
+        color: var(--dark-text);
+    }
+    .btn.logout {
+        background-color: #D32F2F; /* Red for logout */
+        color: white;
+    }
+    .btn:hover {
+        opacity: 0.85;
+    }
+
+    /* Logged In Info */
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .user-badge {
+        background-color: var(--accent-color); /* Updated Color */
+        color: white; /* Changed text color for better contrast on the new accent */
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+    
+    /* Language Dropdown Visibility */
+    #language-select {
+        padding: 5px 10px;
+        border-radius: 5px;
+        border: 1px solid white;
+        background-color: transparent;
+        color: white; 
+        cursor: pointer;
+        font-size: 1em;
+        background-color: rgba(255, 255, 255, 0.2); 
+        margin-bottom: 10px;
+    }
+    
+    #language-select option {
+        color: var(--dark-text) !important; 
+        background-color: white; 
+        font-weight: 500;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      text-align: center;
+      padding: 30px 20px 50px;
+    }
+
+    .hero h2 {
+      color: var(--dark-text);
+      font-size: 1.8em;
+      font-weight: 600;
+      margin: 0 0 10px 0;
+    }
+
+    /* --- General Card Structure --- */
+    .card {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px auto;
+        width: 90%;
+        max-width: 800px;
+        box-shadow: var(--shadow);
+    }
+    
+    .card h3 {
+        color: var(--primary-green);
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+        font-size: 1.5em;
+    }
+    
+    /* --- Modal Styles --- */
+    .modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: none; 
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+    .modal-content {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    .modal-content h3 {
+        margin-top: 0;
+        color: var(--primary-green);
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+    }
+    .modal-content input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    /* --- ORIGINAL SECTIONS STYLES --- */
+    .card ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .card li {
+        padding: 10px 15px;
+        background-color: #f7fcf7;
+        border-left: 4px solid var(--primary-green);
+        border-radius: 4px;
+        font-weight: 500;
+        transition: background-color 0.2s;
+    }
+    
+    .card li:hover {
+        background-color: #e8f5e9;
+    }
+    
+    /* --- ORIGINAL SCHEMES (Accordion Style) --- */
+    .scheme {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        overflow: hidden;
+    }
+
+    .scheme-header {
+        display: flex;
+        align-items: center;
+        background-color: #fcfcfc;
+    }
+
+    .scheme-img {
+        width: 40px; 
+        height: 40px;
+        object-fit: contain;
+        padding: 10px;
+        flex-shrink: 0;
+    }
+
+    .scheme-header button {
+        flex-grow: 1;
+        text-align: left;
+        padding: 15px 10px;
+        background-color: transparent;
+        border: none;
+        font-size: 1.1em;
+        font-weight: 600;
+        color: var(--dark-text);
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .scheme-header button:hover {
+        background-color: #f0f0f0;
+        color: var(--primary-green);
+    }
+
+    .details {
+        padding: 15px 20px;
+        background-color: #e8f5e9; 
+        border-top: 1px dashed #ccc;
+        display: none; 
+    }
+
+    /* --- NEW BLOCK GRID SECTIONS --- */
+    .grid-container {
+        padding: 20px;
+        margin: 20px auto;
+        width: 90%;
+        max-width: 1000px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+    }
+    
+    .grid-container h2 {
+        color: var(--dark-text);
+        font-size: 1.8em;
+        font-weight: 700;
+        margin-top: 0;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .scheme-block, .resource-block {
+        background-color: var(--secondary-green);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s, box-shadow 0.2s;
+        min-height: 120px;
+        cursor: pointer;
+    }
+
+    .scheme-block:hover, .resource-block:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .scheme-block h3, .resource-block h3 {
+        font-size: 1.2em;
+        font-weight: 700;
+        margin-top: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+    
+    /* --- Footer --- */
+    footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        background-color: #555; 
+        color: white;
+        font-size: 0.9em;
+    }
+
+    /* Media Query for smaller screens */
+    @media (max-width: 600px) {
+        .header-actions {
+            position: static;
+            justify-content: center;
+            padding-top: 10px;
+        }
+        header {
+            padding-bottom: 15px;
+        }
+        .modal-content {
+            padding: 20px;
+        }
+    }
+  </style>
+
+</head>
+<body>
+  <header>
+    <div class="header-actions">
+        <div id="logged-out-actions">
+            <button class="btn secondary" onclick="openModal(&#39;modalRegister&#39;)">Register</button>
+            <button class="btn primary" onclick="openModal(&#39;modalLogin&#39;)">Login</button>
+        </div>
+        <div id="logged-in-actions" class="user-info hidden">
+            <span class="user-badge" id="welcomeBadge">Hi, User</span>
+            <button class="btn logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+    <h1 data-key="title">🌾 Farmers' Financial Literacy Portal</h1>
+    <p data-key="subtitle">Empowering Farmers Through Financial Knowledge</p>
+    <select id="language-select" onchange="switchLanguage()">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+    </select>
+  </header>
+
+  <section class="hero">
+    <h2 data-key="hero">Learn. Grow. Prosper.</h2>
+  </section>
+  
+  <main>
+    
+    <div class="grid-container">
+        <h2 data-key="govSchemesNew">Quick Scheme Overview</h2>
+        <div class="card-grid">
+            
+            <div class="scheme-block">
+                <h3 data-key="pmkisanBtn">PM-KISAN</h3>
+                <p data-key="pmkisanShort">Direct income support of ₹6,000/year to farmer families.</p>
+            </div>
+
+            <div class="scheme-block">
+                <h3 data-key="soilHealthCardScheme">Soil Health Card Scheme</h3>
+                <p data-key="soilShort">Provides soil health reports to optimize fertilizer use.</p>
+            </div>
+
+            <div class="scheme-block">
+                <h3 data-key="pmfbyBtnNew">PMFBY (Crop Insurance)</h3>
+                <p data-key="pmfbyShort">Mandatory crop insurance against yield loss from calamities.</p>
+            </div>
+
+            <div class="scheme-block">
+                <h3 data-key="kccBtnNew">Kisan Credit Card (KCC)</h3>
+                <p data-key="kccShort">Low-interest, short-term credit facility for farming needs.</p>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="grid-container" style="margin-top: 0;">
+        <h2 data-key="financialResources">Financial Literacy Resources</h2>
+        <div class="card-grid">
+            
+            <div class="resource-block">
+                <h3 data-key="budgetingTipsTitle">Budgeting Tips</h3>
+                <p data-key="budgetingTipsShort">Learn how to manage seasonal income and plan expenses wisely.</p>
+            </div>
+
+            <div class="resource-block">
+                <h3 data-key="loanManagementTitle">Loan Management</h3>
+                <p data-key="loanManagementShort">Understand interest rates, repayment schedules, and credit scores.</p>
+            </div>
+
+            <div class="resource-block">
+                <h3 data-key="digitalPaymentsTitle">Digital Payments</h3>
+                <p data-key="digitalPaymentsShort">Explore UPI, mobile banking, and secure transaction methods.</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <section id="learn" class="card">
+        <h3 data-key="learnTitle">📚 Learn Financial Basics</h3>
+        <ul>
+        <li data-key="budgeting">💰 Budgeting</li>
+        <li data-key="saving">📈 Saving &amp; Investing</li>
+        <li data-key="banking">🏦 Banking &amp; Financial Services</li>
+        <li data-key="insurance">🛡️ Risk &amp; Insurance</li>
+        </ul>
+    </section>
+
+    <section id="tools" class="card">
+        <h3 data-key="loanCalculator">🛠️ Loan EMI Calculator</h3>
+        <label data-key="loanAmount">Loan Amount:</label>
+        <input type="number" id="loan-amount"><br>
+        <label data-key="interestRate">Interest Rate (%):</label>
+        <input type="number" id="interest-rate"><br>
+        <label data-key="loanTerm">Loan Term (Years):</label>
+        <input type="number" id="loan-term"><br>
+        <button class="btn primary" onclick="calculateEMI()" data-key="calculate">Calculate EMI</button>
+        <p id="emi-result"></p>
+    </section>
+
+    <section id="schemes" class="card">
+        <h3 data-key="govSchemesOld">🧑‍🌾 Traditional Scheme Detail View</h3>
+
+        <div class="scheme">
+            <div class="scheme-header">
+            <img src="data:image/jpeg;base64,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" alt="PM-KISAN" class="scheme-img">
+            <button onclick="toggleDetails(&#39;pmkisan-old&#39;)" data-key="pmkisanBtn">PM-KISAN</button>
+            </div>
+            <div id="pmkisan-old" class="details">
+            <p data-key="pmkisanDesc">**Objective:** To supplement the financial needs of landholding farmers. **Benefit:** ₹6,000 per year, disbursed every four months. **Eligibility:** All landholding farmer families, subject to certain exclusion criteria. **Application:** Online via PM-KISAN Portal or through a Common Service Centre (CSC).</p>
+            </div>
+        </div>
+
+        <div class="scheme">
+            <div class="scheme-header">
+            <img src="data:image/jpeg;base64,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" alt="Kisan Credit Card" class="scheme-img">
+            <button onclick="toggleDetails(&#39;kcc-old&#39;)" data-key="kccBtn">Kisan Credit Card (KCC)</button>
+            </div>
+            <div id="kcc-old" class="details">
+            <p data-key="kccDesc">**Objective:** Provide flexible and simplified access to credit. **Benefit:** Revolving credit facility up to ₹3 Lakh at an **effective interest rate of 4%** upon timely repayment. **Use:** For crop cultivation, post-harvest costs, and maintenance. **Application:** Apply via any commercial bank, regional rural bank, or cooperative bank.</p>
+            </div>
+        </div>
+
+        <div class="scheme">
+            <div class="scheme-header">
+            <img src="data:image/jpeg;base64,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" alt="Crop Insurance" class="scheme-img">
+            <button onclick="toggleDetails(&#39;cropinsurance&#39;)" data-key="cropBtn">PMFBY (Crop Insurance)</button>
+            </div>
+            <div id="cropinsurance" class="details">
+            <p data-key="cropDesc">**Objective:** Stabilize farmer income by providing financial support in case of crop failure. **Coverage:** All stages of the crop cycle—from pre-sowing to post-harvest—against non-preventable risks. **Premium:** Very low (e.g., **2% for Kharif crops**) with the balance paid by the Central and State Governments.</p>
+            </div>
+        </div>
+
+        <div class="scheme">
+            <div class="scheme-header">
+            <img src="data:image/jpeg;base64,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" alt="Soil Health Card" class="scheme-img">
+            <button onclick="toggleDetails(&#39;soilhealth-old&#39;)" data-key="soilBtn">Soil Health Card Scheme</button>
+            </div>
+            <div id="soilhealth-old" class="details">
+            <p data-key="soilDesc">**Objective:** Promote balanced use of fertilizers and better soil management. **Benefit:** A personalized report providing the nutrient status of the soil and recommendations for appropriate fertilizer dosages. **Frequency:** Cards are distributed to farmers every two years. **Value:** Cuts down the cost of unnecessary chemical inputs and boosts crop yield.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="community" class="card">
+        <h3 data-key="community">💬 Community &amp; Help</h3>
+        <ul>
+        <li data-key="faq">FAQs</li>
+        <li data-key="contact">Contact Us</li>
+        <li data-key="forum">Forums</li>
+        </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p data-key="footer">© 2025 Farmers' Financial Literacy Portal</p>
+  </footer>
+
+  <div id="modalLogin" class="modal-backdrop">
+    <div class="modal-content">
+        <h3>Login</h3>
+        <input type="text" id="login-user" placeholder="Username">
+        <input type="password" id="login-pass" placeholder="Password">
+        <div class="modal-actions">
+            <button class="btn secondary" onclick="closeModal(&#39;modalLogin&#39;)">Cancel</button>
+            <button class="btn primary" onclick="loginUser()">Login</button>
+        </div>
+    </div>
+  </div>
+
+  <div id="modalRegister" class="modal-backdrop">
+    <div class="modal-content">
+        <h3>Register</h3>
+        <input type="text" id="reg-user" placeholder="Choose Username">
+        <input type="password" id="reg-pass" placeholder="Choose Password">
+        <input type="text" id="reg-name" placeholder="Your Name (Optional)">
+        <div class="modal-actions">
+            <button class="btn secondary" onclick="closeModal(&#39;modalRegister&#39;)">Cancel</button>
+            <button class="btn primary" onclick="registerUser()">Register</button>
+        </div>
+    </div>
+  </div>
+
+
+  <script>
+    // --- Local Storage Functions (Simulated Database) ---
+    function getUsers(){ 
+        return JSON.parse(localStorage.getItem('ff_users') || '[]'); 
+    }
+    function saveUsers(u){ 
+        localStorage.setItem('ff_users', JSON.stringify(u)); 
+    }
+    function setSession(username){ 
+        localStorage.setItem('ff_session', username); 
+    }
+    function getSession(){ 
+        return localStorage.getItem('ff_session'); 
+    }
+    function clearSession(){ 
+        localStorage.removeItem('ff_session'); 
+    }
+    function getCurrentUser(){ 
+        const s = getSession(); 
+        if(!s) return null; 
+        const users = getUsers(); 
+        return users.find(x => x.username === s) || null; 
+    }
+    
+    // --- UI/Modal Functions ---
+    function openModal(id){ 
+        document.getElementById(id).style.display = 'flex'; 
+    }
+    function closeModal(id){ 
+        document.getElementById(id).style.display = 'none'; 
+    }
+
+    function refreshHeader(){ 
+        const user = getCurrentUser();
+        const loggedIn = document.getElementById('logged-in-actions');
+        const loggedOut = document.getElementById('logged-out-actions');
+
+        if(user){
+            document.getElementById('welcomeBadge').textContent = 'Hi, ' + (user.name || user.username);
+            loggedIn.classList.remove('hidden');
+            loggedOut.classList.add('hidden');
+        } else {
+            loggedIn.classList.add('hidden');
+            loggedOut.classList.remove('hidden');
+        }
+    }
+    
+    // --- Authentication Functions ---
+
+    function registerUser(){ 
+        const u = document.getElementById('reg-user').value.trim(); 
+        const p = document.getElementById('reg-pass').value; 
+        const n = document.getElementById('reg-name').value.trim() || u; 
+        
+        if(!u || !p){ 
+            alert('Username and Password are required.'); 
+            return;
+        } 
+        
+        const users = getUsers(); 
+        if(users.some(x => x.username === u)){ 
+            alert('Username already exists. Please choose another.'); 
+            return;
+        } 
+        
+        users.push({username: u, password: p, name: n}); 
+        saveUsers(users); 
+        closeModal('modalRegister'); 
+        alert('Account created successfully! You can now log in.');
+    }
+
+    function loginUser(){ 
+        const u = document.getElementById('login-user').value.trim(); 
+        const p = document.getElementById('login-pass').value; 
+        
+        if(!u || !p){ 
+            alert('Enter both username and password.'); 
+            return;
+        } 
+        
+        const users = getUsers(); 
+        const user = users.find(x => x.username === u && x.password === p); 
+        
+        if(!user){ 
+            alert('Invalid username or password.'); 
+            return;
+        } 
+        
+        setSession(u); 
+        refreshHeader(); 
+        closeModal('modalLogin'); 
+        // Clear inputs after successful login
+        document.getElementById('login-user').value = '';
+        document.getElementById('login-pass').value = '';
+        alert('Welcome back, ' + (user.name || user.username) + '!');
+    }
+
+    function logout(){ 
+        clearSession(); 
+        refreshHeader(); 
+        alert('You have been logged out successfully.');
+    }
+
+
+    // EMI Calculation
+    function calculateEMI() {
+      const P = parseFloat(document.getElementById('loan-amount').value);
+      const R = parseFloat(document.getElementById('interest-rate').value) / 12 / 100;
+      const N = parseFloat(document.getElementById('loan-term').value) * 12;
+
+      if (isNaN(P) || isNaN(R) || isNaN(N) || P <= 0) {
+        document.getElementById('emi-result').textContent = "Please enter valid, positive values for Loan Amount.";
+        return;
+      }
+
+      if (R === 0) { 
+        document.getElementById('emi-result').textContent = `Total Payment: ₹${P.toFixed(2)} (Interest-free)`;
+        return;
+      }
+
+      const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      document.getElementById('emi-result').textContent = `Monthly EMI: ₹${emi.toFixed(2)}`;
+    }
+
+    // Scheme Toggle (used for the traditional accordion)
+    function toggleDetails(id) {
+      const detail = document.getElementById(id);
+      detail.style.display = detail.style.display === "block" ? "none" : "block";
+    }
+
+    // 🌐 Language Data - UPDATED ONLY FOR THE *Short KEYS (Overview)
+    const translations = {
+      en: {
+        title: "🌾 Farmers' Financial Literacy Portal",
+        subtitle: "Empowering Farmers Through Financial Knowledge",
+        hero: "Learn. Grow. Prosper.",
+        
+        // Quick Overview (Minimal Text)
+        govSchemesNew: "Quick Scheme Overview",
+        pmfbyBtnNew: "PMFBY (Crop Insurance)", 
+        kccBtnNew: "Kisan Credit Card (KCC)", 
+        pmkisanShort: "Direct income support of ₹6,000/year to farmer families.",
+        soilShort: "Provides soil health reports to optimize fertilizer use.",
+        pmfbyShort: "Mandatory crop insurance against yield loss from calamities.",
+        kccShort: "Low-interest, short-term credit facility for farming needs.",
+
+        // Financial Resources (Unchanged)
+        financialResources: "Financial Literacy Resources",
+        budgetingTipsTitle: "Budgeting Tips",
+        budgetingTipsShort: "Learn how to manage seasonal income and plan expenses wisely.",
+        loanManagementTitle: "Loan Management",
+        loanManagementShort: "Understand interest rates, repayment schedules, and credit scores.",
+        digitalPaymentsTitle: "Digital Payments",
+        digitalPaymentsShort: "Explore UPI, mobile banking, and secure transaction methods.",
+
+        // Original Sections (Unchanged)
+        learnTitle: "📚 Learn Financial Basics",
+        budgeting: "💰 Budgeting",
+        saving: "📈 Saving & Investing",
+        banking: "🏦 Banking & Financial Services",
+        insurance: "🛡️ Risk & Insurance",
+        loanCalculator: "🛠️ Loan EMI Calculator",
+        loanAmount: "Loan Amount:",
+        interestRate: "Interest Rate (%):",
+        loanTerm: "Loan Term (Years):",
+        calculate: "Calculate EMI",
+        
+        // Traditional Scheme Detail View (Detailed Text - Unchanged)
+        govSchemesOld: "🧑‍🌾 Traditional Scheme Detail View",
+        pmkisanBtn: "PM-KISAN",
+        pmkisanDesc: "**Objective:** To supplement the financial needs of landholding farmers. **Benefit:** ₹6,000 per year, disbursed every four months. **Eligibility:** All landholding farmer families, subject to certain exclusion criteria. **Application:** Online via PM-KISAN Portal or through a Common Service Centre (CSC).",
+        kccBtn: "Kisan Credit Card (KCC)",
+        kccDesc: "**Objective:** Provide flexible and simplified access to credit. **Benefit:** Revolving credit facility up to ₹3 Lakh at an **effective interest rate of 4%** upon timely repayment. **Use:** For crop cultivation, post-harvest costs, and maintenance. **Application:** Apply via any commercial bank, regional rural bank, or cooperative bank.",
+        cropBtn: "PMFBY (Crop Insurance)",
+        cropDesc: "**Objective:** Stabilize farmer income by providing financial support in case of crop failure. **Coverage:** All stages of the crop cycle—from pre-sowing to post-harvest—against non-preventable risks. **Premium:** Very low (e.g., **2% for Kharif crops**) with the balance paid by the Central and State Governments.",
+        soilBtn: "Soil Health Card Scheme",
+        soilDesc: "**Objective:** Promote balanced use of fertilizers and better soil management. **Benefit:** A personalized report providing the nutrient status of the soil and recommendations for appropriate fertilizer dosages. **Frequency:** Cards are distributed to farmers every two years. **Value:** Cuts down the cost of unnecessary chemical inputs and boosts crop yield.",
+        soilHealthCardScheme: "Soil Health Card Scheme", 
+        
+        community: "💬 Community & Help",
+        faq: "FAQs",
+        contact: "Contact Us",
+        forum: "Forums",
+        footer: "© 2025 Farmers' Financial Literacy Portal"
+      },
+      hi: {
+        title: "🌾 किसानों की वित्तीय साक्षरता पोर्टल",
+        subtitle: "किसानों को वित्तीय ज्ञान से सशक्त बनाना",
+        hero: "सीखें। बढ़ें। समृद्ध हों।",
+        
+        // Quick Overview (Minimal Text)
+        govSchemesNew: "सरकारी योजनाओं का त्वरित अवलोकन",
+        pmfbyBtnNew: "पीएमएफबीवाई (फसल बीमा)",
+        kccBtnNew: "किसान क्रेडिट कार्ड (केसीसी)",
+        pmkisanShort: "किसान परिवारों को ₹6,000/वर्ष की सीधी आय सहायता।",
+        soilShort: "उर्वरक उपयोग को अनुकूलित करने के लिए मिट्टी स्वास्थ्य रिपोर्ट प्रदान करता है।",
+        pmfbyShort: "आपदाओं से उपज हानि के खिलाफ अनिवार्य फसल बीमा।",
+        kccShort: "खेती की जरूरतों के लिए कम ब्याज वाला, अल्पकालिक ऋण।",
+
+        // Financial Resources (Unchanged)
+        financialResources: "वित्तीय साक्षरता संसाधन",
+        budgetingTipsTitle: "बजट बनाने के सुझाव",
+        budgetingTipsShort: "सीज़नल आय का प्रबंधन और खर्चों को बुद्धिमानी से योजना बनाना सीखें।",
+        loanManagementTitle: "ऋण प्रबंधन",
+        loanManagementShort: "ब्याज दरें, पुनर्भुगतान अनुसूची और क्रेडिट स्कोर को समझें।",
+        digitalPaymentsTitle: "डिजिटल भुगतान",
+        digitalPaymentsShort: "यूपीआई, मोबाइल बैंकिंग और सुरक्षित लेनदेन विधियों का अन्वेषण करें।",
+        
+        // Original Sections (Unchanged)
+        learnTitle: "📚 वित्तीय मूल बातें सीखें",
+        budgeting: "💰 बजट बनाना",
+        saving: "📈 बचत और निवेश",
+        banking: "🏦 बैंकिंग और वित्तीय सेवाएं",
+        insurance: "🛡️ जोखिम और बीमा",
+        loanCalculator: "🛠️ ऋण ईएमआई कैलकुलेटर",
+        loanAmount: "ऋण राशि:",
+        interestRate: "ब्याज दर (%):",
+        loanTerm: "ऋण अवधि (वर्षों में):",
+        calculate: "ईएमआई की गणना करें",
+        
+        // Traditional Scheme Detail View (Detailed Text - Unchanged)
+        govSchemesOld: "🧑‍🌾 पारंपरिक योजना विवरण दृश्य",
+        pmkisanBtn: "पीएम-किसान",
+        pmkisanDesc: "**उद्देश्य:** भूमिधारक किसानों की वित्तीय जरूरतों को पूरा करना। **लाभ:** ₹6,000 प्रति वर्ष, हर चार महीने में वितरित। **पात्रता:** कुछ अपवर्जन मानदंडों के अधीन, सभी भूमिधारक किसान परिवार। **आवेदन:** पीएम-किसान पोर्टल के माध्यम से या एक सामान्य सेवा केंद्र (सीएससी) के माध्यम से ऑनलाइन।",
+        kccBtn: "किसान क्रेडिट कार्ड (केसीसी)",
+        kccDesc: "**उद्देश्य:** ऋण तक लचीला और सरल पहुंच प्रदान करना। **लाभ:** समय पर पुनर्भुगतान पर **4% की प्रभावी ब्याज दर** पर ₹3 लाख तक की परिक्रामी क्रेडिट सुविधा। **उपयोग:** फसल की खेती, कटाई के बाद के खर्चों और रखरखाव के लिए। **आवेदन:** किसी भी वाणिज्यिक बैंक, क्षेत्रीय ग्रामीण बैंक या सहकारी बैंक के माध्यम से आवेदन करें।",
+        cropBtn: "पीएमएफबीवाई (फसल बीमा)",
+        cropDesc: "**उद्देश्य:** फसल विफलता की स्थिति में वित्तीय सहायता प्रदान करके किसान की आय को स्थिर करना। **कवरेज:** गैर-निवारक जोखिमों के खिलाफ बुवाई से पहले से लेकर कटाई के बाद तक फसल चक्र के सभी चरण। **प्रीमियम:** बहुत कम (उदाहरण के लिए, **खरीफ फसलों के लिए 2%**) शेष केंद्र और राज्य सरकारों द्वारा भुगतान किया जाता है।",
+        soilBtn: "मृदा स्वास्थ्य कार्ड योजना",
+        soilDesc: "**उद्देश्य:** उर्वरकों के संतुलित उपयोग और बेहतर मिट्टी प्रबंधन को बढ़ावा देना। **लाभ:** मिट्टी की पोषक तत्व स्थिति और उपयुक्त उर्वरक खुराक के लिए सिफारिशें प्रदान करने वाली एक व्यक्तिगत रिपोर्ट। **आवृत्ति:** कार्ड किसानों को हर दो साल में वितरित किए जाते हैं। **मूल्य:** अनावश्यक रासायनिक इनपुट की लागत को कम करता है और फसल की उपज को बढ़ाता है।",
+        soilHealthCardScheme: "मृदा स्वास्थ्य कार्ड योजना",
+        
+        community: "💬 समुदाय और सहायता",
+        faq: "सामान्य प्रश्न",
+        contact: "संपर्क करें",
+        forum: "फोरम",
+        footer: "© 2025 किसानों की वित्तीय साक्षरता पोर्टल"
+      },
+      mr: {
+        title: "🌾 शेतकऱ्यांसाठी आर्थिक साक्षरता पोर्टल",
+        subtitle: "शेतकऱ्यांना आर्थिक ज्ञानाद्वारे सक्षम बनवणे",
+        hero: "शिका. वाढा. समृद्ध व्हा.",
+        
+        // Quick Overview (Minimal Text)
+        govSchemesNew: "योजनांचे त्वरित विहंगावलोकन",
+        pmfbyBtnNew: "पीएमएफबीवाय (पीक विमा)",
+        kccBtnNew: "शेतकरी क्रेडिट कार्ड (केसीसी)",
+        pmkisanShort: "शेतकरी कुटुंबांना ₹6,000/वर्ष थेट उत्पन्न मदत.",
+        soilShort: "खतांचा वापर ऑप्टिमाइझ करण्यासाठी मृदा आरोग्य अहवाल प्रदान करतो.",
+        pmfbyShort: "आपत्तींमुळे होणाऱ्या उत्पादन नुकसानीसाठी अनिवार्य पीक विमा.",
+        kccShort: "शेतकऱ्यांच्या गरजांसाठी कमी व्याजदराची, अल्प-मुदतीची क्रेडिट सुविधा.",
+
+        // Financial Resources (Unchanged)
+        financialResources: "आर्थिक साक्षरता संसाधने",
+        budgetingTipsTitle: "बजेटिंग टिप्स",
+        budgetingTipsShort: "हंगामी उत्पन्नाचे व्यवस्थापन आणि खर्चाची शहाणपणाने योजना कशी करावी हे शिका.",
+        loanManagementTitle: "कर्ज व्यवस्थापन",
+        loanManagementShort: "ब्याज दर, परतफेडीचे वेळापत्रक आणि क्रेडिट स्कोअर समजून घ्या.",
+        digitalPaymentsTitle: "डिजिटल पेमेंट",
+        digitalPaymentsShort: "युपीआय, मोबाईल बँकिंग आणि सुरक्षित व्यवहार पद्धती एक्सप्लोर करा.",
+        
+        // Original Sections (Unchanged)
+        learnTitle: "📚 आर्थिक मूलभूत गोष्टी शिका",
+        budgeting: "💰 बजेट तयार करणे",
+        saving: "📈 बचत आणि गुंतवणूक",
+        banking: "🏦 बँकिंग आणि वित्तीय सेवा",
+        insurance: "🛡️ जोखीम आणि विमा",
+        loanCalculator: "🛠️ कर्ज ईएमआय कॅल्क्युलेटर",
+        loanAmount: "कर्ज रक्कम:",
+        interestRate: "व्याज दर (%):",
+        loanTerm: "कर्ज कालावधी (वर्षे):",
+        calculate: "ईएमआय काढा",
+        
+        // Traditional Scheme Detail View (Detailed Text - Unchanged)
+        govSchemesOld: "🧑‍🌾 पारंपारिक योजना विवरण दृश्य",
+        pmkisanBtn: "पीएम-किसान",
+        pmkisanDesc: "**उद्देश:** भूमिधारक शेतकऱ्यांच्या आर्थिक गरजांना पूरक करणे. **लाभ:** ₹6,000 प्रति वर्ष, दर चार महिन्यांनी वितरित. **पात्रता:** काही वगळण्याच्या निकषांच्या अधीन, सर्व भूमिधारक शेतकरी कुटुंबे. **अर्ज:** पीएम-किसान पोर्टलद्वारे किंवा सामान्य सेवा केंद्राद्वारे (सीएससी) ऑनलाइन.",
+        kccBtn: "शेतकरी क्रेडिट कार्ड (केसीसी)",
+        kccDesc: "**उद्देश:** कर्जासाठी लवचिक आणि सरलीकृत प्रवेश प्रदान करणे. **लाभ:** वेळेवर परतफेडीवर **4% च्या प्रभावी व्याज दराने** ₹3 लाख पर्यंत परिक्रामी क्रेडिट सुविधा. **वापर:** पीक लागवड, काढणीनंतरचे खर्च आणि देखरेखीसाठी. **अर्ज:** कोणत्याही व्यावसायिक बँक, प्रादेशिक ग्रामीण बँक किंवा सहकारी बँकेमार्फत अर्ज करा.",
+        cropBtn: "पीएमएफबीवाय (पीक विमा)",
+        cropDesc: "**उद्देश:** पीक अपयशाच्या वेळी आर्थिक सहाय्य प्रदान करून शेतकऱ्यांचे उत्पन्न स्थिर करणे. **कव्हरेज:** न टाळता येण्याजोग्या जोखमींविरूद्ध पीक चक्राच्या सर्व टप्प्यांसाठी — पेरणीपूर्वीपासून काढणीनंतरपर्यंत. **प्रीमियम:** खूप कमी (उदा. **खरीप पिकांसाठी 2%**) उर्वरित केंद्र आणि राज्य सरकारांद्वारे भरला जातो.",
+        soilBtn: "मृदा आरोग्य कार्ड योजना",
+        soilDesc: "**उद्देश:** खतांचा संतुलित वापर आणि चांगले माती व्यवस्थापन करणे. **लाभ:** मातीतील पोषक तत्वांची स्थिती आणि योग्य खतांच्या डोससाठी शिफारसी देणारा एक वैयक्तिकृत अहवाल. **वारंवारता:** कार्ड दर दोन वर्षांनी शेतकऱ्यांना वितरित केले जातात. **मूल्य:** अनावश्यक रासायनिक इनपुटचा खर्च कमी करतो आणि पिकाचे उत्पादन वाढवतो。",
+        soilHealthCardScheme: "मृदा आरोग्य कार्ड योजना",
+        
+        community: "💬 समुदाय आणि मदत",
+        faq: "नेहमी विचारले जाणारे प्रश्न",
+        contact: "आमच्याशी संपर्क साधा",
+        forum: "चर्चा मंच",
+        footer: "© 2025 शेतकऱ्यांसाठी आर्थिक साक्षरता पोर्टल"
+      }
+    };
+
+    // 🌍 Language Switcher Function
+    function switchLanguage() {
+      const lang = document.getElementById("language-select").value;
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        if (translations[lang] && translations[lang][key]) {
+            // Use innerHTML only for the detailed descriptions (*Desc) to keep bolding
+            if (key.endsWith('Desc')) {
+                el.innerHTML = translations[lang][key];
+            } else {
+                el.textContent = translations[lang][key];
+            }
+        }
+      });
+    }
+
+    // --- Initialization ---
+    (function init(){
+        // Create a default user if none exists for easy testing
+        const users = getUsers();
+        if (users.length === 0) {
+            users.push({username: 'farmer', password: '123', name: 'Test Farmer'});
+            saveUsers(users);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            switchLanguage(); // Apply initial language on load (also renders scheme html)
+            refreshHeader();  // Check if user is already logged in
+        });
+    })();
+  </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
